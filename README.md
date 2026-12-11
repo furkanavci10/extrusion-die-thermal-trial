@@ -5,3 +5,5 @@
 `sh bench/run.sh 1` 与 `sh bench/run.sh 2` 复现两种来件。依赖 GCC 12.2、CMake 3.25、Icarus Verilog 11.0 与 Yosys 0.23。编译产生的文件在 `build/`。 `sh bench/probe.sh` 综合原始观测口，检查采样器与无锁存器构建。观察口仅采样原来件字段；现场设备的票据处理、质量结论和终端回执走《设备接口》规定的业务口。
 
 `sh bench/check-bridge.sh 1` 以 C++ 打包命令流生成实际小端的寄存字，Verilog 按 32 位握手查看原串行输入。`sh bench/check-bridge.sh 2` 在旧设备代的半条命令中复位，再发送新命令。原接线检查只看完整八字到达与复位边界，命令的业务决定另由实际设备做出。
+
+sh bench/run-full-thermal.sh 1 或 2 实际采集 96 逻辑周期、三路反序来件/旧读和晚参考。板架时钟引脚及双逻辑存储可运行 sh bench/map-thermal.sh，所得是接线回环的时序基础。
